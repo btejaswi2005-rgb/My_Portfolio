@@ -1,0 +1,183 @@
+/* --- PREMIUM 60FPS MICRO-INTERACTION STYLES --- */
+
+@keyframes pulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.4); }
+    70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(48, 209, 88, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(48, 209, 88, 0); }
+}
+
+@keyframes blink {
+    from, to { border-color: transparent }
+    50% { border-color: var(--primary-accent); }
+}
+
+/* Linear Text Reveal Sequence */
+@keyframes textReveal {
+    from { opacity: 0; transform: translateY(16px); filter: blur(4px); }
+    to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+.fade-in {
+    animation: textReveal 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Heading Gradient Chromatic Shift Loop */
+@keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+    background: linear-gradient(270deg, var(--text-bright), var(--primary-accent), var(--text-description), var(--text-bright));
+    background-size: 400% 400%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: gradientMove 12s ease infinite;
+}
+
+/* Lined Heading Reveals */
+.animated-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--primary-accent);
+    transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animated-underline.revealed::after {
+    width: 60px;
+}
+
+/* Image Reveal Shield Shifting */
+.image-reveal-container {
+    position: relative;
+    overflow: hidden;
+    opacity: 0;
+    transform: scale(0.96);
+    transition: opacity 1s cubic-bezier(0.16, 1, 0.3, 1), transform 1s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.image-reveal-container.revealed {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* Hover Lift Physics Elements */
+.hover-lift {
+    transition: var(--transition-smooth);
+}
+
+.hover-lift:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="light"] .hover-lift:hover {
+    border-color: rgba(0, 0, 0, 0.15);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+}
+
+/* Procedural Fade-Up Engine Trigger Profiles */
+.fade-up-trigger {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fade-up-trigger.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Stagger Sequence Defaults */
+.stagger-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+.stagger-card.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Timeline Extension Visualizer Rules */
+.animated-timeline {
+    position: relative;
+}
+
+.animated-timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 0;
+    width: 1px;
+    background: var(--accent-border);
+    transition: height 1.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.animated-timeline.revealed::before {
+    height: 100%;
+}
+
+/* Particle Canvas Backdrop Rules */
+#particle-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Preloading Splash Framework */
+#loader {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: #0a0a0c;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.loader-content { text-align: center; }
+.loader-text {
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: 4px;
+    color: #ffffff;
+    display: block;
+    margin-bottom: 1rem;
+}
+
+.loader-bar {
+    width: 120px;
+    height: 2px;
+    background: rgba(255,255,255,0.1);
+    position: relative;
+    overflow: hidden;
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+.loader-bar::after {
+    content: '';
+    position: absolute;
+    left: -50%; top: 0; height: 100%; width: 50%;
+    background: #ffffff;
+    animation: loadingTrack 1.5s infinite ease-in-out;
+}
+
+@keyframes loadingTrack {
+    0% { left: -50%; }
+    100% { left: 100%; }
+}

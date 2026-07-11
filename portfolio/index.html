@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tejaswi Bollu | Portfolio</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Portfolio of Tejaswi Bollu, a Computer Science Engineering student at LBRCE specializing in Java, Full Stack, and Generative AI Agents.">
+    <meta name="keywords" content="Java, Python, Full Stack Developer, Generative AI, AI Agents, AWS Cloud Practitioner, Google Cloud, Tejaswi Bollu, NCC JUO, LBRCE">
+    <meta name="author" content="Tejaswi Bollu">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tejsclaystudio.netlify.app/">
+    <meta property="og:title" content="Tejaswi Bollu | Portfolio">
+    <meta property="og:description" content="Full Stack & Generative AI Engineer. Discover autonomous agent applications, engineering metrics, and leadership milestones.">
+    <meta property="og:image" content="images/og-preview.png">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Tejaswi Bollu | Portfolio">
+    <meta property="twitter:description" content="Full Stack & Generative AI Engineer. Discover autonomous agent applications, engineering metrics, and leadership milestones.">
+    <meta property="twitter:image" content="images/og-preview.png">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Spacing and Widget Custom Layout Override -->
+    <style>
+        section {
+            padding: 40px 0 !important; /* Reduces large empty layout spacing between sections */
+        }
+        .margin-top-lg {
+            margin-top: 25px !important;
+        }
+        
+        /* Dynamic Certification Grid & Interactive Widget Component Card Layouts */
+        .widget-cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        .widget-cert-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 200px;
+            transition: transform 0.3s cubic-bezier(0.25, 1, 0.5, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+        .widget-cert-card:hover {
+            transform: translateY(-5px);
+            border-color: #4285F4;
+            box-shadow: 0 10px 20px rgba(66, 133, 244, 0.1);
+        }
+        .widget-cert-card.aws-card:hover {
+            border-color: #FF9900;
+            box-shadow: 0 10px 20px rgba(255, 153, 0, 0.1);
+        }
+        .widget-badge {
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 4px 10px;
+            border-radius: 6px;
+            width: fit-content;
+            margin-bottom: 16px;
+        }
+        .bg-gcp { background: rgba(66, 133, 244, 0.15); color: #4285F4; border: 1px solid rgba(66, 133, 244, 0.3); }
+        .bg-aws { background: rgba(255, 153, 0, 0.15); color: #FF9900; border: 1px solid rgba(255, 153, 0, 0.3); }
+        
+        .widget-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            line-height: 1.4;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+        .widget-issuer {
+            font-size: 0.9rem;
+            color: #a0aec0;
+            margin-bottom: 20px;
+        }
+        .widget-link-btn {
+            display: inline-flex;
+            align-items: center;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: #64ffda;
+            text-decoration: none;
+            margin-top: auto;
+            transition: color 0.2s ease;
+            width: fit-content;
+        }
+        .widget-link-btn:hover {
+            color: #ffffff;
+        }
+        .widget-link-btn span {
+            margin-left: 5px;
+            transition: transform 0.2s ease;
+        }
+        .widget-link-btn:hover span {
+            transform: translateX(3px);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress Indicator -->
+    <div id="scroll-progress"></div>
+
+    <!-- Custom Loading Overlay -->
+    <div id="loader">
+        <div class="loader-content">
+            <span class="loader-text">TEJASWI BOLLU</span>
+            <div class="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Background Particles Canvas -->
+    <canvas id="particle-canvas"></canvas>
+
+    <!-- Sticky Navigation Navbar -->
+    <nav id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">TB</a>
+            <div class="nav-links">
+                <a href="#about" class="nav-link">About</a>
+                <a href="#education" class="nav-link">Education</a>
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#experience" class="nav-link">Experience</a>
+                <a href="#leadership" class="nav-link">Leadership</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-actions">
+                <button id="theme-toggle" aria-label="Toggle Theme">
+                    <svg class="sun-icon" viewBox="0 0 24 24"><path d="M12 7c-2.76 0-5 2.24-5 5s2.24 5 5 5 5-2.24 5-5-2.24-5-5-5zM2 13h2c.55 0 1-.45 1-1s-.45-1-1-1H2c-.55 0-1 .45-1 1s.45 1 1 1zm18 0h2c.55 0 1-.45 1-1s-.45-1-1-1h-2c-.55 0-1 .45-1 1s.45 1 1 1zM11 2v2c0 .55.45 1 1 1s1-.45 1-1V2c0-.55-.45-1-1-1s-1 .45-1 1zm0 18v2c0 .55.45 1 1 1s1-.45 1-1v-2c0-.55-.45-1-1-1s-1 .45-1 1zM5.99 4.58c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L5.99 4.58zm12.37 12.37c-.39-.39-1.03-.39-1.41 0s-.39 1.03 0 1.41l1.06 1.06c.39.39 1.03.39 1.41 0s.39-1.03 0-1.41L18.36 16.95zm1.06-12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41zm-12.37 12.37c-.39-.39-1.03-.39-1.41 0l-1.06 1.06c-.39.39-.39 1.03 0 1.41s1.03.39 1.41 0l1.06-1.06c.39-.38.39-1.02 0-1.41z"/></svg>
+                    <svg class="moon-icon" viewBox="0 0 24 24"><path d="M12.3 22h-.1c-5.5 0-10-4.5-10-10 0-4.8 3.5-8.9 8.2-9.8.6-.1 1.2.4 1.1 1-.1.4-.4.8-.7 1.1-2.9 2.9-2.9 7.7 0 10.6.4.4.7.8.8 1.3.2.6-.2 1.2-.8 1.3-.9.2-1.8.3-2.7.3-.9 0-1.8-.1-2.7-.3.5.7 1.2 1.3 2 1.8.8.5 1.7.8 2.7.8 2.6 0 4.9-1.4 6.2-3.6.3-.5.9-.7 1.4-.4.5.3.7.9.4 1.4-1.9 3.3-5.4 5.4-9.4 5.4z"/></svg>
+                </button>
+                <div class="mobile-menu-toggle" id="mobile-toggle">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero fade-up-trigger">
+        <div class="hero-container">
+            <div class="badge availability-badge fade-in">
+                <span class="pulse-dot"></span> Available for: Full-Time Jobs, Internships & Freelancing
+            </div>
+            
+            <div class="hero-layout">
+                <div class="hero-text-block">
+                    <h1 class="hero-name animate-gradient">Tejaswi Bollu</h1>
+                    <div class="typewriter-container">
+                        <span class="static-txt">I am a </span>
+                        <span id="typewriter" class="dynamic-txt"></span>
+                    </div>
+                    <p class="hero-tagline description-color">
+                        Passionate Full Stack Developer specializing in robust architecture, backend systems, and the design and implementation of autonomous <span class="highlight-keyword">Generative AI Agents</span>.
+                    </p>
+                    <div class="hero-cta">
+                        <a href="#projects" class="btn btn-primary magnetic">View My Work</a>
+                        <a href="assets/resume/resume.pdf" target="_blank">View Resume</a>
+                        <a href="assets/resume/resume.pdf" download class="btn btn-tertiary magnetic">Download Resume</a>
+                    </div>
+                    <div class="hero-socials">
+                        <a href="https://github.com/btejaswi2005-rgb" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+                        </a>
+                        <a href="https://www.linkedin.com/in/tejaswi-bollu-037819349/" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                        </a>
+                        <a href="mailto:btejaswi2005@gmail.com" class="social-link" aria-label="Email">
+                            <svg viewBox="0 0 24 24"><path d="M0 3v18h24v-18h-24zm6.623 7.929l-4.623 4.456v-8.914l4.623 4.458zm1.037 1.001l4.34 4.183 4.34-4.183 4.675 4.512h-18.03l4.675-4.512zm9.717-1.001l4.623-4.456v8.914l-4.623-4.458zm-15.377-5.929h18.03l-9.015 8.697-9.015-8.697z"/></svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="hero-image-block image-reveal-container">
+                    <div class="image-frame-glow tilt-card">
+                        <img src="images/profile.jpg" alt="Tejaswi Bollu Profile Picture" class="hero-profile-img">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="about fade-up-trigger">
+        <div class="container">
+            <h2 class="section-title animated-underline">Professional Story</h2>
+            <div class="about-grid">
+                <div class="about-main-card glass hover-lift">
+                    <p class="lead-text sub-heading-color">
+                        I am a dedicated technologist evolving at the intersection of modern web development and cognitive computation. My engineering foundations are anchored in robust <strong class="highlight-keyword">Full Stack Development</strong> pipelines combined with an active focus on <strong class="highlight-keyword">Generative AI Engineering</strong>.
+                    </p>
+                    <p class="narrative-text description-color">
+                        Driven by algorithmic problem solving, I design clean functional layers built for scale. Currently, I am expanding my development architecture into the Generative AI paradigm, designing and building specialized autonomous agents capable of executing contextual logic workflows. Through targeted continuous learning, I bridge traditional backend engineering with modern AI models to build intelligent production applications.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Education Section -->
+    <section id="education" class="education fade-up-trigger">
+        <div class="container">
+            <h2 class="section-title animated-underline">Education</h2>
+            <div class="timeline animated-timeline">
+                <div class="timeline-item glass hover-lift stagger-card">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date date-color">Current — 4th Year</div>
+                    <h3 class="timeline-degree heading-color">B.Tech in Computer Science and Engineering</h3>
+                    <p class="timeline-institution sub-heading-color">Lakireddy Bali Reddy College of Engineering</p>
+                    <div class="timeline-metric highlight-keyword">CGPA: 8.46 <span class="description-color">(Till 6th Semester)</span></div>
+                </div>
+                <div class="timeline-item glass hover-lift stagger-card">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date date-color">Intermediate</div>
+                    <h3 class="timeline-degree heading-color">Intermediate Education</h3>
+                    <p class="timeline-institution sub-heading-color">Sri Durga Malleswara Siddhartha Mahila Kalasala</p>
+                    <div class="timeline-metric highlight-keyword">Percentage: 91.4%</div>
+                </div>
+                <div class="timeline-item glass hover-lift stagger-card">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-date date-color">Schooling (SSC)</div>
+                    <h3 class="timeline-degree heading-color">Secondary School Certificate</h3>
+                    <p class="timeline-institution sub-heading-color">L.P.C.T. Gujarathi Vidyalaya</p>
+                    <div class="timeline-metric highlight-keyword">Percentage: 100%</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills fade-up-trigger">
+        <div class="container">
+            <h2 class="section-title animated-underline">Core Skills</h2>
+            <div class="skills-grid">
+                
+                <div class="skill-category glass hover-lift stagger-card">
+                    <h3 class="sub-heading-color">Programming Core</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Java</span>
+                        <span class="tag">Python (Basics)</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">HTML</span>
+                        <span class="tag">CSS</span>
+                    </div>
+                </div>
+
+                <div class="skill-category glass hover-lift stagger-card">
+                    <h3 class="sub-heading-color">Database & Cloud</h3>
+                    <div class="skill-tags">
+                        <span class="tag">MySQL</span>
+                        <span class="tag">AWS Cloud Practitioner</span>
+                    </div>
+                </div>
+
+                <div class="skill-category glass hover-lift stagger-card">
+                    <h3 class="sub-heading-color">Generative AI & Architecture</h3>
+                    <div class="skill-tags">
+                        <span class="tag highlight-tag">AI Agent Orchestration</span>
+                        <span class="tag">Google Cloud Skills Boost</span>
+                        <span class="tag">Git & GitHub</span>
+                    </div>
+                </div>
+
+                <div class="skill-category glass hover-lift stagger-card">
+                    <h3 class="sub-heading-color">Soft Skills</h3>
+                    <div class="skill-tags">
+                        <span class="tag">Leadership</span>
+                        <span class="tag">Communication</span>
+                        <span class="tag">Problem Solving</span>
+                        <span class="tag">Teamwork</span>
+                        <span class="tag">Quick Learner</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects fade-up-trigger">
+        <div class="container">
+            <h2 class="section-title animated-underline">Featured Engineering</h2>
+
+            <!-- FEATURED PROJECT 1: TEJ'S CLAY STUDIO -->
+            <div class="featured-project-card glass hover-lift tilt-card">
+                <div class="project-header">
+                    <span class="project-label">Production E-Commerce Platform</span>
+                    <h3 class="project-title heading-color">Tej's Clay Studio</h3>
+                    <p class="project-desc description-color">Designed, developed, deployed, and currently maintain a professional operational e-commerce platform showcasing handmade clay charms and art assets.</p>
+                </div>
+
+                <div class="mockup-display">
+                    <div class="mockup laptop-mockup">
+                        <div class="mockup-screen">
+                            <iframe src="https://tejsclaystudio.netlify.app/" title="Tej's Clay Studio Live Preview" loading="lazy"></iframe>
+                        </div>
+                        <div class="mockup-base"></div>
+                    </div>
+                </div>
+
+                <div class="project-details-grid">
+                    <div>
+                        <h4 class="sub-heading-color">Responsibilities</h4>
+                        <ul class="project-list description-color">
+                            <li>UI Design Architecture</li>
+                            <li>Frontend Engineering from Scratch</li>
+                            <li>Production Deployment Management</li>
+                            <li>Domain & Server Hosting Operations</li>
+                            <li>Continuous Iterative Maintenance</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="sub-heading-color">Technical Blueprint & Source</h4>
+                        <div class="skill-tags">
+                            <span class="tag">HTML</span>
+                            <span class="tag">CSS</span>
+                            <span class="tag">JavaScript</span>
+                            <span class="tag spec-tag">Netlify Deployment</span>
+                        </div>
+                        <div style="margin-top: 15px; display: flex; flex-direction: column; gap: 10px;">
+                            <a href="https://tejsclaystudio.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-btn magnetic">Launch Live Application &rarr;</a>
+                            <a href="https://github.com/btejaswi2005-rgb/tejs_clay_studio_website" target="_blank" rel="noopener noreferrer" class="project-btn magnetic" style="background: transparent; border: 1px solid var(--accent-color, #64ffda); text-align: center;">View Source Code (GitHub) &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="project-narrative description-color">
+                    <div class="narrative-box">
+                        <h5 class="sub-heading-color">Challenges</h5>
+                        <p>Managing state updates for interactive display metrics efficiently without framework dependencies while optimizing cross-device responsive layout elements.</p>
+                    </div>
+                    <div class="narrative-box">
+                        <h5 class="sub-heading-color">Solutions</h5>
+                        <p>Implemented clean vanilla event brokers unified with strategic parameter bounds, utilizing custom CSS variables for asset scaling.</p>
+                    </div>
+                    <div class="narrative-box">
+                        <h5 class="sub-heading-color">Business Impact</h5>
+                        <p>Transformed raw operational design workflows into fully accessible, zero-latency local business branding options.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROJECT 2: GENAI MATH TUTOR AGENT -->
+            <div class="secondary-project-card glass hover-lift tilt-card margin-top-lg">
+                <div class="sec-project-header">
+                    <div>
+                        <span class="project-label">Autonomous Agent Architecture</span>
+                        <h3 class="project-title heading-color">Contextual AI Math Tutor Agent</h3>
+                    </div>
+                    <div class="skill-tags">
+                        <span class="tag ai-tag">Generative AI</span>
+                        <span class="tag ai-tag">LLM Orchestration</span>
+                        <span class="tag ai-tag">Agentic Workflows</span>
+                        <span class="tag ai-tag">Python Core</span>
+                    </div>
+                </div>
+                <p class="project-desc description-color">
+                    Engineered an intelligent autonomous teaching proxy designed to identify mathematical problem logic dynamically. Implemented contextual system constraints, structured prompt configurations, and iterative reasoning steps to ensure the agent delivers step-by-step Socratic teaching paths rather than simple answer output blocks.
+                </p>
+                <div style="margin-top: 15px;">
+                    <a href="https://github.com/btejaswi2005-rgb/my_first_agent" target="_blank" rel="noopener noreferrer" class="project-btn magnetic" style="display: inline-block; font-size: 0.9rem; padding: 8px 16px; background: transparent; border: 1px solid var(--accent-color, #64ffda);">View Repository (GitHub) &rarr;</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience" class="experience fade-up-trigger">
+        <div class="container">
+            <h2 class="section-title animated-underline">Professional Experience</h2>
+            <div class="experience-card glass hover-lift">
+                <div class="exp-header">
+                    <div>
+                        <h3 class="exp-role heading-color">Freelance Software Developer & Systems Engineer</h3>
+                        <p class="exp-company">Independent Contracting</p>
+                    </div>
+                    <span class="exp-date date-color">Ongoing / Present</span>
+                </div>
+                <p class="exp-body description-color">
+                    Engaged by localized stakeholders to architect clean native systems software architecture. Designed standalone custom client websites, maintained application lifecycles, and mapped precise procedural data sets directly into integrated production storage.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications fade-up-trigger">
+        <div class="container">
+            <h2 class="section-title animated-underline">Certifications & Widgets</h2>
+            
+            <div class="widget-cert-grid">
+                
+                <!-- Card 1: AWS Foundation Infrastructure -->
+                <div class="widget-cert-card aws-card">
+                    <div>
+                        <div class="widget-badge bg-aws">AWS</div>
+                        <h3 class="widget-title">AWS Certified Cloud Practitioner</h3>
+                        <p class="widget-issuer">Amazon Web Services</p>
+                    </div>
+                    <span style="font-size: 0.85rem; color: #a0aec0; margin-bottom: 10px;">Validated Cloud Architecture</span>
+                </div>
+
+                <!-- Card 2:Introduction to Generative AI Widget -->
+                <div class="widget-cert-card">
+                    <div>
+                        <div class="widget-badge bg-gcp">Introduction to Gen AI</div>
+                        <h3 class="widget-title">Introduction to Generative AI</h3>
+                        <p class="widget-issuer">Google Cloud Skills Boost</p>
+                    </div>
+                    <a href="https://www.skills.google/public_profiles/7c63e440-c445-48e3-b9c7-fa34775e1ca5/badges/25408020" target="_blank" rel="noopener noreferrer" class="widget-link-btn">
+                        Verify Badge Content <span>&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- Card 3: Agent Fundamentals Widget -->
+                <div class="widget-cert-card">
+                    <div>
+                        <div class="widget-badge bg-gcp">Agent Fundamentals</div>
+                        <h3 class="widget-title">Introduction to Large Language Models</h3>
+                        <p class="widget-issuer">Google Cloud Skills Boost</p>
+                    </div>
+                    <a href="https://www.skills.google/public_profiles/7c63e440-c445-48e3-b9c7-fa34775e1ca5/badges/25424458" target="_blank" rel="noopener noreferrer" class="widget-link-btn">
+                        Verify Badge Content <span>&rarr;</span>
+                    </a>
+                </div>
+
+                <!-- Card 4: Build Your First Agent with ADK Widget -->
+                <div class="widget-cert-card">
+                    <div>
+                        <div class="widget-badge bg-gcp"> Build Your First Agent with ADK</div>
+                        <h3 class="widget-title">Introduction to Responsible AI</h3>
+                        <p class="widget-issuer">Google Cloud Skills Boost</p>
+                    </div>
+                    <a href="https://www.skills.google/public_profiles/7c63e440-c445-48e3-b9c7-fa34775e1ca5/badges/25428474" target="_blank" rel="noopener noreferrer" class="widget-link-btn">
+                        Verify Badge Content <span>&rarr;</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Leadership Section -->
+    <section id="leadership" class="leadership fade-up-trigger">
+        <div class="container">
+            <h2 class="section-title animated-underline">Leadership Operations</h2>
+            <div class="premium-leadership-card glass hover-lift">
+                <div class="leadership-header">
+                    <div class="insignia-badge">NCC</div>
+                    <div>
+                        <h3 class="leadership-rank heading-color">NCC – Junior Under Officer (JUO)</h3>
+                        <p class="leadership-org sub-heading-color">National Cadet Corps</p>
+                    </div>
+                </div>
+                <div class="leadership-traits-grid description-color">
+                    <div class="trait-box"><strong class="heading-color">Leadership</strong><span>Commanded platoon dynamics with precision.</span></div>
+                    <div class="trait-box"><strong class="heading-color">Discipline</strong><span>Rigorous compliance with operational standards.</span></div>
+                    <div class="trait-box"><strong class="heading-color">Decision Making</strong><span>Decisive crisis tactical navigation under strain.</span></div>
+                    <div class="trait-box"><strong class="heading-color">Responsibility</strong><span>Accountable asset & personnel risk assessment.</span></div>
+                    <div class="trait-box"><strong class="heading-color">Team Coordination</strong><span>Synchronized collective execution paradigms.</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section id="achievements" class="achievements fade-up-trigger">
+        <div class="container">
+            <h2 class="section-title animated-underline">Operational Benchmarks</h2>
+            <div class="achievements-grid">
+                <a href="https://github.com/btejaswi2005-rgb" target="_blank" rel="noopener noreferrer" class="stat-link-card">
+                    <div class="stat-card glass hover-lift stagger-card">
+                        <div class="counter heading-color" data-target="5">0</div>
+                        <p class="stat-label description-color">Active GitHub Production Repositories</p>
+                    </div>
+                </a>
+                <a href="https://leetcode.com/u/TEJASWI_BOLLU/" target="_blank" rel="noopener noreferrer" class="stat-link-card">
+                    <div class="stat-card glass hover-lift stagger-card">
+                        <div class="stat-title heading-color">150+ Problems Solved</div>
+                        <p class="stat-label description-color">LeetCode Algorithmic Performance Profile</p>
+                    </div>
+                </a>
+                <a href="https://www.linkedin.com/in/tejaswi-bollu-037819349/" target="_blank" rel="noopener noreferrer" class="stat-link-card">
+                    <div class="stat-card glass hover-lift stagger-card">
+                        <div class="stat-title heading-color">LinkedIn Network</div>
+                        <p class="stat-label description-color">Active professional communication channel</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact fade-up-trigger">
+        <div class="container">
+            <h2 class="section-title animated-underline">Initiate Connection</h2>
+            <div class="contact-card glass hover-lift">
+                <p class="contact-prompt description-color">Let's discuss technological integration, engineering pipelines, or software roles.</p>
+                <div class="contact-actions">
+                    <a href="mailto:btejaswi2005@gmail.com" class="btn btn-primary magnetic">btejaswi2005@gmail.com</a>
+                    <a href="https://www.linkedin.com/in/tejaswi-bollu-037819349/" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">Connect on LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-content description-color">
+            <p>&copy; 2026 Tejaswi Bollu. Engineered completely from scratch.</p>
+            <div class="footer-meta">
+                <span>Minimalist Architecture</span>
+                <span>Production Standard</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating AI Assistant Chat Window -->
+    <div id="ai-chat-widget">
+        <button id="chat-trigger" aria-label="Open Chat Assistant">
+            <svg viewBox="0 0 24 24"><path d="M12 2c5.523 0 10 4.477 10 10 0 5.523-4.477 10-10 10-1.702 0-3.305-.425-4.708-1.176l-4.292 1.176 1.176-4.292c-.751-1.403-1.176-3.006-1.176-4.708 0-5.523 4.477-10 10-10zm0 2c-4.418 0-8 3.582-8 8 0 1.637.492 3.16 1.341 4.433l-.707 2.583 2.583-.707c1.273.849 2.796 1.341 4.433 1.341 4.418 0 8-3.582 8-8s-3.582-8-8-8zm-3 7c.552 0 1 .448 1 1s-.448 1-1 1-1-.448-1-1 .448-1 1-1zm3 0c.552 0 1 .448 1 1s-.448 1-1 1-1-.448-1-1 .448-1 1-1zm3 0c.552 0 1 .448 1 1s-.448 1-1 1-1-.448-1-1 .448-1 1-1z"/></svg>
+        </button>
+        <div id="chat-window" class="glass hidden">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <span class="chat-avatar-dot"></span>
+                    <h4 class="heading-color">Tejaswi's Core Agent</h4>
+                </div>
+                <button id="chat-close">&times;</button>
+            </div>
+            <div id="chat-logs" class="description-color">
+                <div class="chat-msg system-msg">Hello! I am Tejaswi's programmatic proxy agent. Select an algorithmic prompt query pathway below:</div>
+            </div>
+            <div id="chat-suggestions">
+                <button class="chat-suggest-btn" data-query="about">Tell me about yourself</button>
+                <button class="chat-suggest-btn" data-query="projects">Show engineering projects</button>
+                <button class="chat-suggest-btn" data-query="skills">Show core skills</button>
+                <button class="chat-suggest-btn" data-query="certs">Show certifications</button>
+                <button class="chat-suggest-btn" data-query="contact">Contact Information</button>
+                <button class="chat-suggest-btn" data-query="resume">Access Resume</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/theme.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
